@@ -52,7 +52,7 @@ class Program
 
         }
 
-
+        //I love the use of the Console library here to make the game lookc cool. Overall really well done!
 
         public override async Task<int> ExecuteAsync([NotNull] CommandContext context, [NotNull] Settings settings)
         {

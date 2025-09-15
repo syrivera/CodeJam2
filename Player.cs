@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+//Looks great, I like how you seperated logic and included player as its own class to seperate
+//where things are defined. Great job!
 public class Player
 {
     public string Name { get; set; }
