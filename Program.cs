@@ -9,6 +9,8 @@ class Program
 {
     static async Task Main(string[] args)
     {
+
+        // Very clean way to set up cli app
         var app = new CommandApp();
         app.Configure(config =>
         {
