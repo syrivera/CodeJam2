@@ -35,7 +35,7 @@ public enum Difficulties
     hard = 3
 }
 
-
+// Great way to make use of everything we learned in class so far, classes, properties, constructors, enums...
 public class Question
 {
     public string Text { get; set; }

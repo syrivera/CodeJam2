@@ -25,7 +25,8 @@ public class TriviaGame
 
         if (!Enum.TryParse(difficultyInput, true, out Difficulties difficulty))
         {
-            AnsiConsole.MarkupLine("[red]Invalid difficulty, deafaulting to all\n");
+            // Here you say the program is defaulting to all in the comment but you are actually defaulting to easy
+            AnsiConsole.MarkupLine("[red]Invalid difficulty, deafaulting to all\n"); 
             difficulty = Difficulties.easy;
         }
         Difficulty = difficulty;
@@ -51,6 +52,7 @@ public class TriviaGame
                     .Border(BoxBorder.Square)
                     .BorderStyle(new Style(Color.Yellow))
     );
+            // Not checking for null values, allows user to play the game without a name 
             string? name = Console.ReadLine();
             Players.Add(new Player(name));
         }
@@ -70,6 +72,20 @@ public class TriviaGame
 
         url += "&type=multiple";
 
+
+        // No error handling for a failed api call.
+        // Consider adding try catch block or some check to ensure the api call was successful
+        /*
+        For exmaple:
+
+        var results = data["results"];
+        if (results is null || results.Count == 0)
+        {
+            AnsiConsole.MarkupLine("[yellow]Trivia is currently unavailable.[/]");
+            return;
+        }
+        */
+
         string json = await client.GetStringAsync(url);
 
         var data = Newtonsoft.Json.Linq.JObject.Parse(json);
@@ -88,6 +104,9 @@ public class TriviaGame
             }
 
             var options = new List<string>(incorrect);
+            
+            // Not to nitpick, but it may be clearer to initialize the Random object outside of the loop
+            // so that it is not initialized multiple times
             Random random = new Random();
             int randomInsert = random.Next(0, 4);
 
@@ -112,6 +131,9 @@ public class TriviaGame
         }
     }
     
+    // Bool seems like an odd return type here
+    // Maybe would be clearer to return void or a string like "Invalid", "Correct", "Incorrect"
+    // depending on the result of the guess
     public bool MakeGuess(string guess, Player player, Question question)
     {
         if (!new[] { "1", "2", "3", "4" }.Contains(guess))
