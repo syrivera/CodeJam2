@@ -27,6 +27,10 @@ public class TriviaGame
         {
             AnsiConsole.MarkupLine("[red]Invalid difficulty, deafaulting to all\n");
             difficulty = Difficulties.easy;
+
+            //Here, it's good to include error handling, but instead of defaulting to a certain category/
+            //difficulty from an invalid input, you could display the options the user has to pick from again,
+            //and repeat this behavior until they pick a valid one
         }
         Difficulty = difficulty;
 
@@ -57,6 +61,14 @@ public class TriviaGame
 
         using var client = new HttpClient();
         string url = $"https://opentdb.com/api.php?amount={NumQuestions}";
+
+        //It could be beneficial to hardcode the set part of this API call as a const
+        //string. For example, something like this:
+
+        const string new_url = "https://opentdb.com/api.php?amount=";
+
+        //Then anytime you have to use this part you just build a new string on top of new_url.
+        //Not necessary, just a possible change.
 
         if (Category != Categories.All)
         {
@@ -95,6 +107,8 @@ public class TriviaGame
             {
                 options.Add(correct);
             }
+            //You could remove this if/else block entirely and only have "options.Insert(randomInsert, correct);" for
+            //more concise code. However, as is this logic does work great
             else
             {
                 options.Insert(randomInsert, correct);
@@ -116,6 +130,10 @@ public class TriviaGame
     {
         if (!new[] { "1", "2", "3", "4" }.Contains(guess))
         {
+            //You could include a console output saying the user didn't guess a possible correct answer, 
+            //and have them reguess until they give a valid input. For example, include:
+            Console.WriteLine("Please choose a valid answer choice (1-4).");
+
             return false;
         }
 

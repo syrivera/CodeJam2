@@ -1,4 +1,7 @@
-﻿public enum Categories
+﻿//I like how this is setup as an enum, the logic and flow of this entire
+//file is fantastic. Well done!
+
+public enum Categories
 {
     All = 8,
     Knowledge = 9,
